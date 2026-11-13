@@ -2,15 +2,24 @@
 
 BT=$(ioreg -r -l -k BatteryPercent | grep "BatteryPercent\" = \|DeviceAddress\"")
 #echo "$BT"
+MACOS_VER=$(sw_vers --productVersion | sed -e 's/\..*//')
 
 function get_level {
   BT1="$1"
   BT2="$2"
-  LVL=$(echo "$BT" | grep -B 1 "$BT1" | grep "BatteryPercent" | sed -e's/.* = //' )
+  LVL=$(get_level_2 $BT1)
   if [ "$LVL" ]; then
     echo $LVL
   else
-    echo "$BT" | grep -B 1 "$BT2" | grep "BatteryPercent" | sed -e's/.* = //'
+    get_level_2 $BT2
+  fi
+}
+function get_level_2 {
+  BTID="$1"
+  if [ $MACOS_VER -gt 26 ]; then
+    echo "$BT" | grep -B 1 "$BTID" | grep "BatteryPercent" | sed -e's/.* = //'
+  else
+    echo "$BT" | grep -A 1 "$BTID" | grep "BatteryPercent" | sed -e's/.* = //'
   fi
 }
 
