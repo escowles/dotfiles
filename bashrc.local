@@ -39,5 +39,7 @@ alias xl='open -a "Microsoft Excel.app"'
 alias jek='bundle exec jekyll s'
 alias web='ruby -run -e httpd -- -p 4000 .'
 
-# output an oblique strategy
-oblique.sh
+# output some inspiration
+OBLQ=$(oblique.sh)
+DAYS=$(since.sh 2029-01-20)
+echo "$DAYS / $OBLQ"
